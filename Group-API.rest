@@ -1,0 +1,35 @@
+Group API
+=========
+
+CreateGroup
+-----------
+
+.. code-block:: python
+
+    from actorbot.utils import Peer
+    from actorbot.api import groups
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            out_msg = groups.CreateGroup(self._get_id(), title='New group')
+
+            self.send(out_msg)
+
+
+InviteUser
+----------
+
+.. code-block:: python
+
+    from actorbot.utils import Peer
+    from actorbot.api import groups
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            groupPeer = Peer(peer_type='Group', peer_id='',
+                             accessHash='')
+            userPeer = Peer(peer_type='User', peer_id='',
+                            accessHash='')
+            out_msg = groups.InviteUser(self._get_id(), groupPeer, userPeer)
+
+            self.send(out_msg)
