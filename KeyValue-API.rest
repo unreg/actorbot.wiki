@@ -13,6 +13,4 @@ SetValue
         def sample(self):
             out_msg = keyvalue.SetValue(self._get_id(),
                                         keyspace='test', key='counter', value='42')
-            out_msg = messaging.SendMessage(self._get_id(), peer=dest, message=out_text)
-
             self.send(out_msg)
