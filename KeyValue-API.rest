@@ -30,7 +30,7 @@ GetValue
             self.send(out_msg)
 
 DeleteValue
---------
+-----------
 
 .. code-block:: python
 
@@ -41,4 +41,17 @@ DeleteValue
         def sample(self):
             out_msg = keyvalue.DeleteValue(self._get_id(),
                                            keyspace='test', key='counter')
+            self.send(out_msg)
+
+GetKeys
+-------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import keyvalue
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            out_msg = keyvalue.GetKeys(self._get_id(), keyspace='test')
             self.send(out_msg)
