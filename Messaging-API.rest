@@ -6,6 +6,7 @@ SendMessage
 
 .. code-block:: python
 
+    from actorbot import ActorBot
     from actorbot.api import Peer, messaging
 
     class ExampleBot(ActorBot):
