@@ -6,13 +6,13 @@ SendMessage
 
 .. code-block:: python
 
-    from actorbot.api import Peer, groups
+    from actorbot.api import Peer, messaging
 
     class ExampleBot(ActorBot):
         def sample(self):
-            
-            out_msg = groups.SendMessage(self._get_id(), peer=dest)
+            dest = Peer(peer_type='Group', peer_id='',
+                        accessHash='')
+            out_text = messaging.TextMessage(text='Sample text')
+            out_msg = messaging.SendMessage(self._get_id(), peer=dest, message=out_text)
 
             self.send(out_msg)
-
-
