@@ -1,0 +1,18 @@
+KeyValue API
+=============
+
+SetValue
+--------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import keyvalue
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            out_msg = keyvalue.SetValue(self._get_id(),
+                                        keyspace='test', key='counter', value='42')
+            out_msg = messaging.SendMessage(self._get_id(), peer=dest, message=out_text)
+
+            self.send(out_msg)
