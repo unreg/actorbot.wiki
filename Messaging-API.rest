@@ -1,0 +1,18 @@
+Messaging API
+=============
+
+SendMessage
+-----------
+
+.. code-block:: python
+
+    from actorbot.api import Peer, groups
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            
+            out_msg = groups.SendMessage(self._get_id(), peer=dest)
+
+            self.send(out_msg)
+
+
