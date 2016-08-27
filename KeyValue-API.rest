@@ -40,5 +40,5 @@ DeleteValue
     class ExampleBot(ActorBot):
         def sample(self):
             out_msg = keyvalue.DeleteValue(self._get_id(),
-                                        keyspace='test', key='counter')
+                                           keyspace='test', key='counter')
             self.send(out_msg)
