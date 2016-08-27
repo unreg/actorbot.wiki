@@ -14,3 +14,17 @@ SetValue
             out_msg = keyvalue.SetValue(self._get_id(),
                                         keyspace='test', key='counter', value='42')
             self.send(out_msg)
+
+GetValue
+--------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import keyvalue
+
+    class ExampleBot(ActorBot):
+        def sample(self):
+            out_msg = keyvalue.GetValue(self._get_id(),
+                                        keyspace='test', key='counter')
+            self.send(out_msg)
