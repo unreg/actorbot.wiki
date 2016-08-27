@@ -6,6 +6,7 @@ CreateGroup
 
 .. code-block:: python
 
+    from actorbot import ActorBot
     from actorbot.api import groups
 
     class ExampleBot(ActorBot):
@@ -20,6 +21,7 @@ InviteUser
 
 .. code-block:: python
 
+    from actorbot import ActorBot
     from actorbot.api import Peer, groups
 
 
