@@ -11,8 +11,8 @@ SendMessage
 
     class ExampleBot(ActorBot):
         async def sample(self):
-            dest = Peer(peer_type='', peer_id='',
-                        accessHash='')
+            dest = Peer(peer_type='User', peer_id='2529523898',
+                        accessHash='-3273354428490000423')
             out_text = messaging.TextMessage(text='Sample text')
             out_msg = messaging.SendMessage(self._get_id(),
                                             peer=dest, message=out_text)
