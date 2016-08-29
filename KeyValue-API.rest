@@ -10,10 +10,10 @@ SetValue
     from actorbot.api import keyvalue
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             out_msg = keyvalue.SetValue(self._get_id(),
                                         keyspace='test', key='counter', value='42')
-            self.send(out_msg)
+            await self.send(out_msg)
 
 GetValue
 --------
@@ -24,10 +24,12 @@ GetValue
     from actorbot.api import keyvalue
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             out_msg = keyvalue.GetValue(self._get_id(),
                                         keyspace='test', key='counter')
-            self.send(out_msg)
+            resp = await self.send(out_msg)
+            print(resp.body.value)
+            # ['42']
 
 DeleteValue
 -----------
@@ -38,10 +40,10 @@ DeleteValue
     from actorbot.api import keyvalue
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             out_msg = keyvalue.DeleteValue(self._get_id(),
                                            keyspace='test', key='counter')
-            self.send(out_msg)
+            await self.send(out_msg)
 
 GetKeys
 -------
@@ -52,6 +54,8 @@ GetKeys
     from actorbot.api import keyvalue
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             out_msg = keyvalue.GetKeys(self._get_id(), keyspace='test')
-            self.send(out_msg)
+            resp = await self.send(out_msg)
+            print(resp.body.value)
+            # ['counter']
