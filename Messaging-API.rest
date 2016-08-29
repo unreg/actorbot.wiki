@@ -18,3 +18,27 @@ SendMessage
                                             peer=dest, message=out_text)
 
             await self.send(out_msg)
+
+UpdateMessageContent
+--------------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import Peer, messaging
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            dest = Peer(peer_type='User', peer_id='2529523898',
+                        accessHash='-3273354428490000423')
+            out_text = messaging.TextMessage(text='Sample text')
+            out_msg = messaging.SendMessage(self._get_id(),
+                                            peer=dest, message=out_text)
+            randId = out_msg.body.randomId
+            await self.send(out_msg)
+
+            out_text = messaging.TextMessage(text='Simple sample text')
+            out_msg = messaging.UpdateMessageContent(
+                self._get_id(), peer=dest, randomId=randId, message=out_text)
+
+            resp = await self.send(out_msg)
