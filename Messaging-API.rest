@@ -14,6 +14,7 @@ SendMessage
             dest = Peer(peer_type='', peer_id='',
                         accessHash='')
             out_text = messaging.TextMessage(text='Sample text')
-            out_msg = messaging.SendMessage(self._get_id(), peer=dest, message=out_text)
+            out_msg = messaging.SendMessage(self._get_id(),
+                                            peer=dest, message=out_text)
 
             await self.send(out_msg)
