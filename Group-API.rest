@@ -10,11 +10,12 @@ CreateGroup
     from actorbot.api import groups
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             out_msg = groups.CreateGroup(self._get_id(), title='New group')
 
-            self.send(out_msg)
-
+            resp = await self.send(out_msg)
+            print(resp.body.to_str())
+            # {"peer": {"id": 555184229, "accessHash": "3301957926686839888", "type": "Group"}}
 
 InviteUser
 ----------
