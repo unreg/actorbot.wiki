@@ -10,10 +10,10 @@ SendMessage
     from actorbot.api import Peer, messaging
 
     class ExampleBot(ActorBot):
-        def sample(self):
+        async def sample(self):
             dest = Peer(peer_type='', peer_id='',
                         accessHash='')
             out_text = messaging.TextMessage(text='Sample text')
             out_msg = messaging.SendMessage(self._get_id(), peer=dest, message=out_text)
 
-            self.send(out_msg)
+            await self.send(out_msg)
