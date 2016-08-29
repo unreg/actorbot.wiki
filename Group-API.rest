@@ -28,10 +28,10 @@ InviteUser
 
     class ExampleBot(ActorBot):
         def sample(self):
-            groupPeer = Peer(peer_type='Group', peer_id='',
-                             accessHash='')
-            userPeer = Peer(peer_type='User', peer_id='',
-                            accessHash='')
+            groupPeer = Peer(peer_type='Group', peer_id='555184229',
+                             accessHash='3301957926686839888')
+            userPeer = Peer(peer_type='User', peer_id='2529523898',
+                            accessHash='-3273354428490000423')
             out_msg = groups.InviteUser(self._get_id(), groupPeer, userPeer)
 
-            self.send(out_msg)
+            await self.send(out_msg)
