@@ -31,20 +31,6 @@ GetValue
             print(resp.body.value)
             # ['42']
 
-DeleteValue
------------
-
-.. code-block:: python
-
-    from actorbot import ActorBot
-    from actorbot.api import keyvalue
-
-    class ExampleBot(ActorBot):
-        async def sample(self):
-            out_msg = keyvalue.DeleteValue(self._get_id(),
-                                           keyspace='test', key='counter')
-            await self.send(out_msg)
-
 GetKeys
 -------
 
@@ -59,3 +45,18 @@ GetKeys
             resp = await self.send(out_msg)
             print(resp.body.value)
             # ['counter']
+
+
+DeleteValue
+-----------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import keyvalue
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            out_msg = keyvalue.DeleteValue(self._get_id(),
+                                           keyspace='test', key='counter')
+            await self.send(out_msg)
