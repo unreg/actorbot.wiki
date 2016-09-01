@@ -87,3 +87,20 @@ ChangeUserAvatar
                 userId=userId, fileLocation=fl)
 
             await self.send(out_msg)
+
+IsAdmin
+-------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            out_msg = users.IsAdmin(self._get_id(), userId=userId)
+
+            resp = await self.send(out_msg)
+            print(resp.body.isAdmin)
+            # true
