@@ -52,3 +52,38 @@ ChangeUserNickname
                 userId=userId, nickname=nickname)
 
             await self.send(out_msg)
+
+ChangeUserAbout
+---------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            about = ['About us...']
+            out_msg = users.ChangeUserAbout(self._get_id(),
+                userId=userId, about=about)
+
+            await self.send(out_msg)
+
+ChangeUserAvatar
+----------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            fl = FileLocation(fileId='5499993619924738779',
+                              accessHash='5896275456997714506')
+            out_msg = users.ChangeUserAvatar(self._get_id(),
+                userId=userId, fileLocation=fl)
+
+            await self.send(out_msg)
