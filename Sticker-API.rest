@@ -27,6 +27,27 @@ AddSticker
     from actorbot import ActorBot
     from actorbot.api import stikers
 
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            ownerUserId = '2529523898'
+            packId = '686811916'
+
+            with open(path_to_small_webp, 'rb') as f:
+                small_image = f.read()
+            with open(path_to_medium_webp, 'rb') as f:
+                medium_image = f.read()
+            with open(path_to_large_webp, 'rb') as f:
+                large_image = f.read()
+
+            out_msg = stickers.AddSticker(
+                    self._get_id(), ownerUserId=ownerUserId, packId=packId,
+                    emoji=[''],
+                    small=list(small_image), smallW=100, smallH=100,
+                    medium=list(medium_image), mediumW=192, mediumH=192,
+                    large=list(large_image), largeW=200, largeH=200)
+            await self.send(out_msg)
+
+
 ShowStickers
 ------------
 
@@ -34,6 +55,18 @@ ShowStickers
 
     from actorbot import ActorBot
     from actorbot.api import stikers
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            ownerUserId = '2529523898'
+            packId = '686811916'
+
+            out_msg = stickers.ShowStickers(self._get_id(),
+                ownerUserId=ownerUserId, packId=packId)
+
+            resp = await self.send(out_msg)
+            print(resp.body.ids)
+            # ['1019731503', '39697606', ... '1364548856']
 
 DeleteSticker
 -----------------
@@ -43,6 +76,17 @@ DeleteSticker
     from actorbot import ActorBot
     from actorbot.api import stikers
 
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            ownerUserId = '2529523898'
+            packId = '686811916'
+            stickerId = '1019731503'
+
+            out_msg = stickers.DeleteSticker(self._get_id(),
+                ownerUserId=ownerUserId, packId=packId, stickerId=stickerId)
+
+            await self.send(out_msg)
+
 MakeStickerPackDefault
 ----------------------
 
@@ -50,3 +94,13 @@ MakeStickerPackDefault
 
     from actorbot import ActorBot
     from actorbot.api import stikers
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            packId = '686811916'
+
+            out_msg = stickers.MakeStickerPackDefault(self._get_id(),
+                userId=userId, packId=packId)
+
+            await self.send(out_msg)
