@@ -1,0 +1,54 @@
+User API
+=========
+
+FindUser
+--------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            # nickname or contact
+            query = ''
+            out_msg = users.FindUser(self._get_id(), query)
+
+            resp = await self.send(out_msg)
+            print(resp.body.users)
+            # []
+
+ChangeUserName
+--------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            name = 'Master of bots'
+            out_msg = users.ChangeUserName(self._get_id(),
+                userId=userId, name=name)
+
+            await self.send(out_msg)
+
+ChangeUserNickname
+--------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import users
+
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            userId = '2529523898'
+            nickname = ['Master']
+            out_msg = users.ChangeUserNickname(self._get_id(),
+                userId=userId, nickname=nickname)
+
+            await self.send(out_msg)
