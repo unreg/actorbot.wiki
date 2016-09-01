@@ -1,0 +1,18 @@
+File API
+=========
+
+UploadFile
+-----------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import files
+
+DownloadFile
+------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import files
