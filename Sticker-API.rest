@@ -9,6 +9,16 @@ CreateStickerPack
     from actorbot import ActorBot
     from actorbot.api import stikers
 
+    class ExampleBot(ActorBot):
+        async def sample(self):
+            creatorUserId = '2529523898'
+            out_msg = stickers.CreateStickerPack(self._get_id(),
+                                                 creatorUserId=creatorUserId)
+
+            resp = await self.send(out_msg)
+            print(resp.body.value)
+            # '686811916'
+
 AddSticker
 ----------
 
