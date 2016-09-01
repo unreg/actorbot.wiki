@@ -1,0 +1,42 @@
+Sticker API
+===========
+
+CreateStickerPack
+-----------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import stikers
+
+AddSticker
+----------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import stikers
+
+ShowStickers
+------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import stikers
+
+DeleteSticker
+-----------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import stikers
+
+MakeStickerPackDefault
+----------------------
+
+.. code-block:: python
+
+    from actorbot import ActorBot
+    from actorbot.api import stikers
