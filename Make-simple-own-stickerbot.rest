@@ -21,7 +21,7 @@ Get actorbot source code
 Edit actorbot starter script
 ----------------------------
 
-Open in text editor *./bin/starter.py* and edit:
+Open in text editor *./bin/starter.py*, insert own API endpoint and token, for example:
 
 .. code-block:: python
 
