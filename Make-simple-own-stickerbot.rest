@@ -12,4 +12,8 @@ Create bot
     ...
 
 Get source code
-----------
+---------------
+
+.. code-block::
+
+    https://github.com/unreg/actorbot
