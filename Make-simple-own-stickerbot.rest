@@ -21,4 +21,8 @@ Get actorbot source code
 Edit actorbot starter script
 ----------------------------
 
-Open in text editor _./bin/starter.py_:
+Open in text editor *./bin/starter.py*:
+
+.. code-block:: python
+
+    from actorbot.bots import StickerConversation
