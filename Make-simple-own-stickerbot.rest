@@ -1,3 +1,5 @@
+**You do so at your own risk. If you do not understand of these actions do nothing.**
+
 This bot can:
 
 - download zip-file with stickers at http;
