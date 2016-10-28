@@ -1,0 +1,6 @@
+Create bot
+----------
+
+.. code-block::
+
+    ./bin/actor-cli create-bot -a -u StickerBot -n stickbot
