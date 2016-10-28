@@ -1,6 +1,8 @@
 Create Actor bot
 ----------------
 
+Run on your Actor server:
+
 .. code-block::
 
     ./bin/actor-cli create-bot -a -u StickerBot -n stickbot
@@ -13,6 +15,8 @@ Create Actor bot
 
 Get actorbot source code
 ------------------------
+
+Install Python 3.5+ on your any linux  system (e.g. use pyenv) and get source from github:
 
 .. code-block::
 
