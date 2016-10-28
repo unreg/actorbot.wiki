@@ -63,4 +63,4 @@ Find StickerBot on contacts and write him:
 
     /load http://domain.tld/pack.zip
 
-N.B. 
+N.B. If your user has administration permission stikerpaсk will be available to all, otherwise you only.
