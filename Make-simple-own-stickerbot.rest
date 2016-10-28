@@ -61,7 +61,7 @@ Prepare sticker pack
 Create each sticker in three versions webp-image.
 Proportions 128x128, 256x256 and 512x512, e.g. somename_128.webp, somename_256.webp, somename_512.webp.
 
-Pack all stickers in pack.zip and make available on http.
+Pack all stickers in pack.zip and make available on http, e.g. http://domain.tld/pack.zip.
 
 Load stickerpack
 ----------------
