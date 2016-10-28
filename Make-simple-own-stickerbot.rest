@@ -16,6 +16,8 @@ Run on your Actor server:
 
     ./bin/actor-cli create-bot -a -u StickerBot -n stickbot
 
+In console will see token:
+
 .. code-block::
 
     ...
