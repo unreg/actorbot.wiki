@@ -21,8 +21,23 @@ Get actorbot source code
 Edit actorbot starter script
 ----------------------------
 
-Open in text editor *./bin/starter.py*:
+Open in text editor *./bin/starter.py* and edit:
 
 .. code-block:: python
 
     from actorbot.bots import StickerConversation
+
+    ...
+    newbot = Bot(endpoint='ws://api-actor.domain.im:9090',
+                 token='56c83949445a92bf1d7ad8567166f12a4189f584',
+                 name='stick',
+                 conversation=StickerConversation)
+    ...
+
+Start actorbot
+--------------
+
+.. code-block::
+
+    cd actorbot
+    python ./bin/starter.py
