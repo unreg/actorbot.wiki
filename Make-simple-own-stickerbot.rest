@@ -68,7 +68,7 @@ N.B. If your user has administration permission stikerpaсk will be available to
 Delete all sticker data
 -----------------------
 
-If you need to cancel all sticker data delete directly from postgresql database:
+If you need to cancel all, sticker data can be delete directly from postgresql database:
 
 .. code-block::
 
