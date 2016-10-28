@@ -16,4 +16,4 @@ Get source code
 
 .. code-block::
 
-    https://github.com/unreg/actorbot
+    git clone https://github.com/unreg/actorbot
