@@ -1,5 +1,5 @@
-Create bot
-----------
+Create Actor bot
+----------------
 
 .. code-block::
 
@@ -11,9 +11,14 @@ Create bot
     Bot user created, token: 56c83949445a92bf1d7ad8567166f12a4189f584
     ...
 
-Get source code
----------------
+Get actorbot source code
+------------------------
 
 .. code-block::
 
     git clone https://github.com/unreg/actorbot
+
+Edit actorbot starter script
+----------------------------
+
+Open in text editor _./bin/starter.py_:
