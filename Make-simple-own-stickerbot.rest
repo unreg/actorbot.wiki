@@ -4,3 +4,9 @@ Create bot
 .. code-block::
 
     ./bin/actor-cli create-bot -a -u StickerBot -n stickbot
+
+.. code-block::
+
+    ...
+    Bot user created, token: 56c83949445a92bf1d7ad8567166f12a4189f584
+    ...
