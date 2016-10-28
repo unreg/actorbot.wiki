@@ -1,3 +1,10 @@
+This bot can:
+
+- download zip-file with stickers at http;
+- upload unpacked stickers on Actor server;
+- create stickerpack on Actor server;
+- make stickerpack as default.
+
 Create Actor bot
 ----------------
 
