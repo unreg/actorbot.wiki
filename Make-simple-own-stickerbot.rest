@@ -64,3 +64,16 @@ Find StickerBot on contacts and write him:
     /load http://domain.tld/pack.zip
 
 N.B. If your user has administration permission stikerpaсk will be available to all, otherwise you only.
+
+Delete all sticker data
+-----------------------
+
+If you need to cancel all sticker data delete directly from postgresql database:
+
+.. code-block::
+
+    DELETE FROM sticker_data;
+    DELETE FROM sticker_packs;
+    DELETE FROM own_sticker_data;
+
+Will change after relogin client.
