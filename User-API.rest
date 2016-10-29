@@ -6,101 +6,91 @@ FindUser
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             # nickname or contact
             query = ''
             out_msg = users.FindUser(self._get_id(), query)
-
-            resp = await self.send(out_msg)
-            print(resp.body.users)
-            # []
+            self.send(out_msg)
 
 ChangeUserName
 --------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             name = 'Master of bots'
             out_msg = users.ChangeUserName(self._get_id(),
                 userId=userId, name=name)
-
-            await self.send(out_msg)
+            self.send(out_msg)
 
 ChangeUserNickname
 --------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             nickname = ['Master']
             out_msg = users.ChangeUserNickname(self._get_id(),
                 userId=userId, nickname=nickname)
-
-            await self.send(out_msg)
+            self.send(out_msg)
 
 ChangeUserAbout
 ---------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             about = ['About us...']
             out_msg = users.ChangeUserAbout(self._get_id(),
                 userId=userId, about=about)
-
-            await self.send(out_msg)
+            self.send(out_msg)
 
 ChangeUserAvatar
 ----------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             fl = FileLocation(fileId='5499993619924738779',
                               accessHash='5896275456997714506')
             out_msg = users.ChangeUserAvatar(self._get_id(),
                 userId=userId, fileLocation=fl)
-
-            await self.send(out_msg)
+            self.send(out_msg)
 
 IsAdmin
 -------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import users
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             out_msg = users.IsAdmin(self._get_id(), userId=userId)
-
-            resp = await self.send(out_msg)
-            print(resp.body.isAdmin)
-            # true
+            self.send(out_msg)
