@@ -6,32 +6,28 @@ CreateGroup
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import groups
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             out_msg = groups.CreateGroup(self._get_id(), title='New group')
-
-            resp = await self.send(out_msg)
-            print(resp.body.to_str())
-            # {"peer": {"id": 555184229, "accessHash": "3301957926686839888", "type": "Group"}}
+            self.send(out_msg)
 
 InviteUser
 ----------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import Peer, groups
+    from actorbot.bots import Conversation
 
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             groupPeer = Peer(peer_type='Group', peer_id='555184229',
                              accessHash='3301957926686839888')
             userPeer = Peer(peer_type='User', peer_id='2529523898',
                             accessHash='-3273354428490000423')
             out_msg = groups.InviteUser(self._get_id(), groupPeer, userPeer)
-
-            await self.send(out_msg)
+            self.send(out_msg)
