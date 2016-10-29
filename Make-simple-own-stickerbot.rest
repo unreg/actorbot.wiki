@@ -32,11 +32,13 @@ Install Python 3.5+ on your any linux  system (e.g. use pyenv) and get source fr
 .. code-block::
 
     git clone https://github.com/unreg/actorbot
+    cd actorbot
+    pip install -r requirements.txt
 
 Edit actorbot starter script
 ----------------------------
 
-Open in text editor *./actorbot/bin/starter.py*, insert own API endpoint and token, for example:
+Open in text editor *./bin/starter.py*, insert own API endpoint and token, for example:
 
 .. code-block:: python
 
