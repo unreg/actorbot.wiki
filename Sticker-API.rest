@@ -6,29 +6,26 @@ CreateStickerPack
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import stikers
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             creatorUserId = '2529523898'
             out_msg = stickers.CreateStickerPack(self._get_id(),
                                                  creatorUserId=creatorUserId)
-
-            resp = await self.send(out_msg)
-            print(resp.body.value)
-            # '686811916'
+            self.send(out_msg)
 
 AddSticker
 ----------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import stikers
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             ownerUserId = '2529523898'
             packId = '686811916'
 
@@ -42,65 +39,59 @@ AddSticker
             out_msg = stickers.AddSticker(
                     self._get_id(), ownerUserId=ownerUserId, packId=packId,
                     emoji=[''],
-                    small=list(small_image), smallW=100, smallH=100,
-                    medium=list(medium_image), mediumW=192, mediumH=192,
-                    large=list(large_image), largeW=200, largeH=200)
-            await self.send(out_msg)
-
+                    small=list(small_image), smallW=128, smallH=128,
+                    medium=list(medium_image), mediumW=256, mediumH=256,
+                    large=list(large_image), largeW=512, largeH=512)
+            self.send(out_msg)
 
 ShowStickers
 ------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import stikers
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             ownerUserId = '2529523898'
             packId = '686811916'
 
             out_msg = stickers.ShowStickers(self._get_id(),
                 ownerUserId=ownerUserId, packId=packId)
-
-            resp = await self.send(out_msg)
-            print(resp.body.ids)
-            # ['1019731503', '39697606', ... '1364548856']
+            self.send(out_msg)
 
 DeleteSticker
 -----------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import stikers
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             ownerUserId = '2529523898'
             packId = '686811916'
             stickerId = '1019731503'
 
             out_msg = stickers.DeleteSticker(self._get_id(),
                 ownerUserId=ownerUserId, packId=packId, stickerId=stickerId)
-
-            await self.send(out_msg)
+            self.send(out_msg)
 
 MakeStickerPackDefault
 ----------------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import stikers
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             userId = '2529523898'
             packId = '686811916'
 
             out_msg = stickers.MakeStickerPackDefault(self._get_id(),
                 userId=userId, packId=packId)
-
-            await self.send(out_msg)
+            self.send(out_msg)
