@@ -69,7 +69,7 @@ Pack all stickers in pack.zip and make available on http, e.g. http://domain.tld
 Load stickerpack
 ----------------
 
-Find StickerBot on contacts and write him:
+Find @stickbot on contacts and write him:
 
 .. code-block::
 
