@@ -6,35 +6,29 @@ UploadFile
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import files
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             with open(path_to_file, 'rb') as f:
                 data = f.read()
 
             out_msg = files.UploadFile(self._get_id(), bytes=list(data))
+            self.send(out_msg)
             
-            resp = await self.send(out_msg)
-            print(resp.body.location.to_str())
-            # {"fileId":"-7247132302682398484","accessHash":"-3538373762880660987"}
-
 DownloadFile
 ------------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import files, FileLocation
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             fl = FileLocation(fileId='-7247132302682398484',
                               accessHash='-3538373762880660987')
 
             out_msg = files.DownloadFile(self._get_id(), fileLocation=fl)
-            
-            resp = await self.send(out_msg)
-            print(resp.body.fileBytes)
-            # [-1,-40,-1,-32,0,16,74,70,73, ..., 5,20,81,64,31,-1,-39]
+            self.send(out_msg)
