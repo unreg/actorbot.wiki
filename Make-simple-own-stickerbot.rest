@@ -56,7 +56,6 @@ Start actorbot
 
 .. code-block::
 
-    cd actorbot
     python ./bin/starter.py
 
 Prepare sticker pack
