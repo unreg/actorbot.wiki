@@ -6,57 +6,52 @@ SetValue
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import keyvalue
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             out_msg = keyvalue.SetValue(self._get_id(),
                                         keyspace='test', key='counter', value='42')
-            await self.send(out_msg)
+            self.send(out_msg)
 
 GetValue
 --------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import keyvalue
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             out_msg = keyvalue.GetValue(self._get_id(),
                                         keyspace='test', key='counter')
-            resp = await self.send(out_msg)
-            print(resp.body.value)
-            # ['42']
+            self.send(out_msg)
 
 GetKeys
 -------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import keyvalue
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             out_msg = keyvalue.GetKeys(self._get_id(), keyspace='test')
-            resp = await self.send(out_msg)
-            print(resp.body.value)
-            # ['counter']
-
+            self.send(out_msg)
 
 DeleteValue
 -----------
 
 .. code-block:: python
 
-    from actorbot import ActorBot
     from actorbot.api import keyvalue
+    from actorbot.bots import Conversation
 
-    class ExampleBot(ActorBot):
-        async def sample(self):
+    class ExampleConversation(Conversation):
+        def sample(self):
             out_msg = keyvalue.DeleteValue(self._get_id(),
                                            keyspace='test', key='counter')
-            await self.send(out_msg)
+            self.send(out_msg)
