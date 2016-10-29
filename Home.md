@@ -7,8 +7,13 @@ Bot API
 =======
 
 [[File | File-API]]
+
 [[Group | Group-API]]
-[[KeyValue | KeyVlue-API]]
+
+[[KeyValue | KeyValue-API]]
+
 [[Messaging | Messaging-API]]
+
 [[Sticker | Sticker-API]]
+
 [[User | User-API]]
