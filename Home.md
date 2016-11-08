@@ -2,6 +2,7 @@ Bot example
 ===========
 
 [[Sticker Bot example | Make-simple-own-stickerbot]]
+[[Integration with api.ai | Integration-with-api.ai]]
 
 Bot API
 =======
