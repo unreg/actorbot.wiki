@@ -1,2 +1,16 @@
-Integration with api.ai
-=======================
+Import api.ai conversation:
+
+.. code-block:: python
+
+    from actorbot.bots import ApiAiConversation
+
+
+Init bot with your api.ai client access token:
+
+.. code-block:: python
+
+    apiaibot = Bot(endpoint='ws://api-actor.domain.im:9090',
+                   token='56c83949445a92bf1d7ad8567166f12a4189f584',
+                   name='apiai',
+                   conversation=ApiAiConversation,
+                   params={'token': 'd2bdf09bbf5f4258bacce85db7a39622'})
