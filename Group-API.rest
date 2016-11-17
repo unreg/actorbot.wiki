@@ -12,7 +12,32 @@ CreateGroup
     class ExampleConversation(Conversation):
         def sample(self):
             out_msg = groups.CreateGroup(self._get_id(), title='New group')
-            self.send(out_msg)
+            await self.send(out_msg)
+
+
+CreateGroupWithOwner
+--------------------
+
+.. code-block:: python
+
+    from actorbot.api import groups, Peer
+    from actorbot.bots import Conversation
+
+    class ExampleConversation(Conversation):
+        def sample(self):
+            member1 = Peer(peer_type='User', peer_id='2529523898',
+                           accessHash='-3273354428490000423')
+            member2 = Peer(peer_type='User', peer_id='521183688',
+                           accessHash='8939818144941245563')
+
+            out_msg = groups.CreateGroupWithOwner(self._get_id(),
+                title='New group',
+                owner=self._peer,
+                members=[member1.data, member2.data])
+            await self.send(out_msg)
+
+
+
 
 InviteUser
 ----------
@@ -30,4 +55,4 @@ InviteUser
             userPeer = Peer(peer_type='User', peer_id='2529523898',
                             accessHash='-3273354428490000423')
             out_msg = groups.InviteUser(self._get_id(), groupPeer, userPeer)
-            self.send(out_msg)
+            await self.send(out_msg)
