@@ -5,6 +5,8 @@ Bot example
 
 [[Integration with api.ai | Integration-with-api.ai]]
 
+[[Create your own bots step by step | Create-your-own-bots-step-by-step]]
+
 Bot API
 =======
 
