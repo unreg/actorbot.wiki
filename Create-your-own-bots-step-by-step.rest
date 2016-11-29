@@ -1,0 +1,165 @@
+Create your own bots step by step
+=============
+
+For example we will build a bot for use Sticker API.
+
+Prerequisites
+-------------
+
+Create actor bot and get token, three way:
+
+* use bot like "Bot Father";
+* use simple internal bot aka "Actor Security" (@actor);
+* use actor-cli console utility.
+
+Install **Python 3.5+** on your any linux system (e.g. use pyenv).
+
+Clone repository:
+
+    .. code-block::
+
+        git clone https://github.com/unreg/actorbot
+
+Change work directory:
+
+    .. code-block::
+
+        cd ./actorbot
+
+
+Step 1. Create your own conversation
+------------------------------------
+
+Make class *StickerExtConversation* inherited from base class Conversation in new file, e.g. in *./actorbot/bots/stickerextbot.py*.
+And define greeting line available for */start* command:
+
+    .. code-block:: python
+
+        from actorbot.bots import Conversation
+
+        class StickerExtConversation(Conversation):
+            startText = '''
+                    Hi! I'm a extended sticker-bot!
+                    Type me help for see available commands.
+            '''
+
+Step 2. Register bot for import
+-------------------------------
+
+Open file *./actorbot/bots/__init__.py* for edit and append this string bottom:
+
+    .. code-block:: python
+
+        safe_import('.stickerextbot', 'StickerExtConversation')
+
+Step 3. Run bot
+---------------
+
+Open file *./actorbot/bin/starter.py* for edit.
+
+Append import own bot:
+
+    .. code-block:: python
+
+        from actorbot.bots import StickerExtConversation
+
+Create a exemplar of the bot:
+
+    .. code-block:: python
+
+        ownbot = Bot(endpoint='ACTOR_SERVER_API_ENDPOINT',
+                     token='YOUR_BOT_TOKEN',
+                     name='Own bot',
+                     conversation=StickerExtConversation)
+        bots = [ownbot]
+
+starter.py full code:
+
+    .. code-block:: python
+
+        import asyncio
+
+        import functools
+        import os
+        import signal
+        import logging
+
+        from actorbot import Bot
+        from actorbot.bots import StickerExtConversation
+
+        from actorbot.utils import logger_init, logger
+
+        def exit(signame):
+            logger.info('waiting for shutdown asyncio tasks')
+            loop.remove_signal_handler(signal.SIGTERM)
+            loop.remove_signal_handler(signal.SIGINT)
+            for bot in bots:
+                bot.transport.stop()
+                bot.stop()
+
+        if __name__ == '__main__':
+            logger_init(stream_log_level=logging.DEBUG)
+
+            loop = asyncio.get_event_loop()
+
+            ownbot = Bot(endpoint='ACTOR_SERVER_API_ENDPOINT',
+                         token='YOUR_BOT_TOKEN',
+                         name='Own bot',
+                         conversation=StickerExtConversation)
+
+            bots = [ownbot]
+            transports = [asyncio.ensure_future(bot.transport.run()) for bot in bots]
+            processors = [asyncio.ensure_future(bot.run()) for bot in bots]
+
+            for signame in ('SIGINT', 'SIGTERM'):
+                loop.add_signal_handler(
+                    getattr(signal, signame), functools.partial(exit, signame))
+            logger.info('Bot farm running forever, press Ctrl+C to interrupt.')
+
+            try:
+                loop.run_until_complete(asyncio.wait(transports + processors))
+            finally:
+                loop.close()
+
+Run bot:
+
+    .. code-block::
+
+        python ./bin/starter.py
+
+Step 4. Make bot functionality
+------------------------------
+
+To add bot functionality edit *./actorbot/bots/stickerextbot.py*
+
+Import Sticker API:
+
+    .. code-block:: python
+
+        from actorbot.api import stickers
+
+Append help string:
+
+        .. code-block:: python
+
+            slashCommands = (
+            ('showstickerpacks', 'show all sticker packs'),
+            ('showstickers', 'show all stickers from sticker pack'),
+            ('deletesticker', 'delete sticker by id'),
+            ('cancel', 'cancel current command'),
+            ('help', 'show this message'))
+
+Override two methods:
+
+* *message_handler* - for processing incomming commands and messages;
+* *response_handler* - for processing server responses
+
+And create you own functionality.
+
+For example see https://github.com/unreg/actorbot/blob/master/actorbot/bots/stickerextbot.py
+
+Implementation of three Sticker API methods:
+
+* /showstickerpacks - show list of IDs available stickerpacks;
+* /showstickers - asks stickerpack ID and show list of stickers IDs;
+* /deletesticker - asks stickerpack ID and sticker ID and delete him.
