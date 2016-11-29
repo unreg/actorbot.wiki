@@ -1,6 +1,3 @@
-Create your own bots step by step
-=============
-
 For example we will build a bot for use Sticker API.
 
 Prerequisites
